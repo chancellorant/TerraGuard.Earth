@@ -1,0 +1,1755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology | TerraGuard Earth</title>
+<meta name="description" content="The technologies behind TerraGuard Earth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@keyframes drift {
+  0% {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+:root {
+  --leaf: #138a36;
+  --leaf-2: #3daa55;
+  --brand: #0e6b2c;
+  --deep: #0a3a1f;
+  --mint: #eaf5ec;
+  --bg: #ffffff;
+  --soft: #f4f8f4;
+  --card: #ffffff;
+  --ink: #13261a;
+  --muted: #4e6455;
+  --line: #dce7dd;
+  --sun: #f4c25b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1711;
+    --soft: #102018;
+    --card: #13261b;
+    --ink: #e6f0e8;
+    --muted: #a6bcac;
+    --line: #22392b;
+    --brand: #7fd394;
+    --mint: #153122;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 1.0625rem/1.6 "Source Sans 3",
+    system-ui,
+    sans-serif;
+  background: #082820;
+}
+h1,
+h2,
+h3 {
+  font-family: "Montserrat", system-ui, sans-serif;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+p {
+  margin: 0 0 1em;
+}
+a {
+  color: inherit;
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+@media (min-width: 760px) {
+  .wrap {
+    padding: 0 32px;
+  }
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap {
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 88px;
+}
+.lockup,
+.menu a {
+  text-decoration: none;
+}
+.lockup,
+.top .wrap {
+  display: flex;
+  align-items: center;
+}
+.lockup {
+  gap: 12px;
+}
+.lockup svg {
+  width: 40px;
+  height: 52px;
+  flex: none;
+}
+.lockup .rule {
+  width: 2px;
+  height: 40px;
+  background: var(--leaf);
+}
+.lockup .word {
+  font:
+    800 1.85rem/1 "Montserrat",
+    sans-serif;
+  letter-spacing: 0.03em;
+}
+.menu {
+  display: flex;
+  gap: 24px;
+}
+.menu a {
+  font:
+    600 0.93rem/1 "Montserrat",
+    sans-serif;
+}
+.menu a:hover,
+.menu a[aria-current] {
+  color: var(--tg-gold);
+}
+.menu .lab,
+footer {
+  background: var(--deep);
+}
+.menu,
+.menu .lab {
+  align-items: center;
+}
+.menu .lab {
+  display: inline-flex;
+  gap: 7px;
+  padding: 10px 16px;
+}
+.menu .lab:hover {
+  background: var(--leaf);
+  background: var(--btn);
+  color: #fff;
+  border-color: var(--tg-gold);
+  background: var(--tg-gold) !important;
+  color: var(--dark-green) !important;
+}
+.burger {
+  display: none;
+  background: 0 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font:
+    600 0.9rem "Montserrat",
+    sans-serif;
+  color: var(--ink);
+}
+@media (max-width: 1020px) {
+  .burger {
+    display: block;
+  }
+  .menu,
+  .menu a {
+    border-bottom: 1px solid var(--line);
+  }
+  .menu {
+    display: none;
+    position: absolute;
+    top: 88px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--bg);
+    padding: 8px 16px 16px;
+  }
+  .menu.open {
+    display: flex;
+  }
+  .menu a {
+    padding: 14px 0;
+  }
+  .menu .lab {
+    margin-top: 12px;
+    justify-content: center;
+    padding: 14px;
+  }
+}
+.lockup .word em {
+  font-style: normal;
+  font-size: 0.62em;
+  letter-spacing: 0.08em;
+  margin-left: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--tg-gold) !important;
+  -webkit-text-fill-color: var(--tg-gold) !important;
+  opacity: 1 !important;
+}
+@media (max-width: 560px) {
+  .lockup .word {
+    font-size: 1.35rem;
+  }
+  .lockup svg {
+    width: 30px;
+    height: 40px;
+  }
+  .lockup .rule {
+    height: 30px;
+  }
+}
+.head {
+  max-width: 700px;
+  margin-bottom: 52px;
+}
+.head p {
+  color: var(--muted);
+  font-size: 1.15rem;
+  margin: 14px 0 0;
+}
+footer {
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 96px;
+}
+footer .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding-top: 64px;
+  padding-bottom: 40px;
+}
+@media (min-width: 900px) {
+  footer .wrap {
+    grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+  }
+}
+footer .lockup .word {
+  color: #fff;
+}
+footer .lockup .rule {
+  background: #7fd394;
+}
+footer li {
+  margin-bottom: 10px;
+}
+footer a {
+  text-decoration: none;
+}
+footer a:hover {
+  color: #7fd394;
+}
+.slide,
+.slides::after {
+  position: absolute;
+  inset: 0;
+}
+.slide {
+  background: center 50% / cover no-repeat;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  transform: scale(1.04);
+}
+.slide.on {
+  opacity: 1;
+  animation: drift 7s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+  .slide.on {
+    animation: none;
+    transform: none;
+  }
+}
+.slides::after {
+  content: "";
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(6, 24, 15, 0.35), rgba(6, 24, 15, 0.15) 70%),
+    rgba(8, 32, 20, 0.5);
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(6, 24, 15, 0.32), rgba(6, 24, 15, 0.08) 70%),
+    rgba(8, 32, 20, 0.34) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 22, 18, 0.82) 0,
+    rgba(10, 22, 18, 0.6) 45%,
+    rgba(10, 22, 18, 0.3) 100%
+  ) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 42, 39, 0.8) 0,
+    rgba(6, 42, 39, 0.62) 50%,
+    rgba(6, 42, 39, 0.48) 100%
+  ) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 42, 39, 0.9) 0,
+    rgba(6, 42, 39, 0.75) 32%,
+    rgba(6, 42, 39, 0.38) 62%,
+    rgba(6, 42, 39, 0.22) 100%
+  ) !important;
+}
+.slide-dots {
+  display: flex;
+  gap: 8px;
+}
+.slide-dots button {
+  width: 34px;
+  height: 4px;
+  border: 0;
+  padding: 0;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+.slide-dots button[aria-current="true"] {
+  background: #8fd14f;
+}
+:root {
+  --gold: #d9bc6a;
+  --gold-2: #f3e3b0;
+  --gold-ink: #c9a94f;
+  --forest: #12201e;
+  --forest-2: #1b2e2a;
+  --btn: #1e6b4e;
+}
+.top {
+  background: var(--forest) !important;
+  backdrop-filter: none;
+}
+.lockup .word,
+.menu a {
+  font-family: "Poppins", sans-serif;
+}
+.lockup .word {
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--gold-ink), var(--gold-2));
+  color: transparent;
+}
+.lockup .rule,
+.slide-dots button[aria-current="true"] {
+  background: var(--gold);
+}
+.menu a {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 400;
+}
+.menu .lab {
+  border: 2px solid #2e8b62;
+  color: #7fd3a6;
+  border-radius: 8px;
+}
+.burger {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+@media (max-width: 1020px) {
+  .menu {
+    background: var(--forest);
+    border-color: rgba(217, 188, 106, 0.18);
+  }
+  .menu a {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+.lockup .logo-img {
+  height: 66px;
+  width: auto;
+  flex: none;
+  display: block;
+}
+@media (max-width: 560px) {
+  .lockup .logo-img {
+    height: 48px;
+  }
+}
+:root {
+  --tg-green: #2fb35a;
+}
+.top {
+  background: var(--dark-green) !important;
+  border-bottom: 1px solid rgba(212, 177, 90, 0.2);
+}
+.lockup .word {
+  background: 0 0 !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--tg-green) !important;
+  -webkit-text-fill-color: var(--tg-green) !important;
+}
+.lockup .rule,
+.slide-dots button[aria-current="true"] {
+  background: var(--tg-gold);
+}
+.menu a {
+  color: var(--cream);
+}
+.menu .lab {
+  border: 2px solid var(--tg-green);
+  border-color: var(--tg-gold) !important;
+  color: var(--cream) !important;
+  background: 0 0 !important;
+}
+@media (max-width: 1020px) {
+  .menu {
+    background: var(--dark-green);
+  }
+}
+:root {
+  --cream: #e9e2c8;
+}
+.eco {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+@media (max-width: 760px) {
+  .slides::after {
+    background: rgba(6, 42, 39, 0.68) !important;
+  }
+}
+.tg-foot2 {
+  background: #082820;
+  border-top: 1px solid rgba(212, 177, 90, 0.25);
+  color: var(--cream);
+  text-align: center;
+}
+.tg-foot2 .wrap {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 0 !important;
+  padding-top: 40px !important;
+  padding-bottom: 26px !important;
+}
+.f2-bar a,
+.f2-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.f2-brand img {
+  height: 46px;
+  width: auto;
+}
+.f2-brand span {
+  font:
+    700 1.5rem "Poppins",
+    sans-serif;
+  color: var(--tg-green);
+  letter-spacing: 0.03em;
+}
+.f2-brand em {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.62em;
+  color: var(--tg-gold);
+  letter-spacing: 0.08em;
+}
+.f2-tag {
+  margin: 8px 0 22px;
+  font:
+    400 1.05rem "Poppins",
+    sans-serif;
+  color: var(--tg-gold);
+}
+.f2-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 40px;
+  padding: 16px 36px;
+  border-radius: 18px;
+  background: #0d3a2c;
+  border: 1px solid rgba(212, 177, 90, 0.22);
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.7);
+}
+.f2-bar a {
+  color: var(--cream);
+  font:
+    400 0.98rem "Poppins",
+    sans-serif;
+}
+.f2-bar i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--tg-gold);
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+.f2-bar i svg {
+  width: 18px;
+  height: 18px;
+}
+.f2-bar a:hover,
+.f2-copy a,
+.f2-copy span {
+  color: var(--tg-gold);
+}
+.f2-bar a:hover i {
+  background: rgba(212, 177, 90, 0.15);
+}
+.f2-copy {
+  margin: 22px 0 0;
+  font:
+    400 0.88rem "Poppins",
+    sans-serif;
+  color: var(--cream);
+  opacity: 0.8;
+}
+.f2-copy span {
+  margin: 0 8px;
+}
+.f2-copy a {
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  .f2-bar {
+    padding: 16px 20px;
+    gap: 14px 24px;
+  }
+  .f2-bar a {
+    flex: 0 0 40%;
+    justify-content: flex-start;
+  }
+  .f2-copy span {
+    display: none;
+  }
+  .f2-copy a {
+    display: block;
+    margin-top: 6px;
+  }
+}
+.slides:has(.tg-slide.on)::after {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 42, 39, 0.92) 0,
+    rgba(6, 42, 39, 0.78) 45%,
+    rgba(6, 42, 39, 0.15) 60%,
+    rgba(6, 42, 39, 0) 100%
+  ) !important;
+}
+@media (max-width: 900px) {
+  .slides:has(.tg-slide.on)::after {
+    background: rgba(6, 42, 39, 0.7) !important;
+  }
+}
+.slides:has(.tg-slide.on)::after {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 42, 39, 0.95) 0,
+    rgba(6, 42, 39, 0.9) 30%,
+    rgba(6, 42, 39, 0.5) 48%,
+    rgba(6, 42, 39, 0) 56%
+  ) !important;
+}
+@media (max-width: 900px) {
+  .slides:has(.tg-slide.on)::after {
+    background: rgba(6, 42, 39, 0.7) !important;
+  }
+}
+footer.tg-foot2 {
+  margin-top: 0 !important;
+}
+.closing {
+  padding: 64px 0 60px;
+  text-align: center;
+  border-top: 1px solid rgba(212, 177, 90, 0.15);
+}
+.closing p {
+  margin: 0;
+  font:
+    600 clamp(1.4rem, 2.6vw, 2.1rem)/1.3 "Poppins",
+    sans-serif;
+  color: var(--tg-gold);
+}
+.closing p span {
+  color: var(--cream);
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .closing p span {
+    display: block;
+  }
+}
+.closing,
+.g-top {
+  background: #082820;
+}
+.g-top h1 {
+  font:
+    600 clamp(2.3rem, 4.6vw, 3.5rem)/1.12 "Poppins",
+    sans-serif;
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(1.95rem, 3.7vw, 2.85rem);
+  line-height: 1.15;
+}
+.g-intro {
+  font:
+    400 clamp(1.05rem, 1.4vw, 1.18rem)/1.75 "Poppins",
+    sans-serif;
+  color: #e9e2c8;
+  max-width: 62ch;
+  margin: 20px 0 0;
+}
+.g-core h2 {
+  font:
+    600 clamp(1.5rem, 2.4vw, 2rem) "Poppins",
+    sans-serif;
+  margin: 0;
+}
+.g-core > p,
+.g-head p {
+  font:
+    400 1.03rem "Poppins",
+    sans-serif;
+  color: #e9e2c8;
+  margin: 8px 0 0;
+}
+.g-nav,
+.g-sec {
+  border-top: 1px solid rgba(201, 168, 92, 0.35);
+}
+.g-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid rgba(201, 168, 92, 0.35);
+}
+.g-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px 26px 28px;
+  text-decoration: none;
+  font:
+    500 1.12rem/1.4 "Poppins",
+    sans-serif;
+  color: #fef9e0;
+  transition: color 0.2s;
+}
+.g-nav a + a {
+  border-left: 1px solid rgba(201, 168, 92, 0.35);
+}
+.g-nav span {
+  letter-spacing: 0.14em;
+}
+.g-sec {
+  background: #082820;
+  padding: 80px 0 90px;
+}
+.g-eye,
+.g-nav span {
+  font:
+    500 0.82rem "Poppins",
+    sans-serif;
+  color: #d2bc76;
+}
+.g-eye {
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.g-sec h2 {
+  font:
+    600 clamp(1.9rem, 3.3vw, 2.6rem)/1.15 "Poppins",
+    sans-serif;
+  color: #fef9e0;
+  margin: 0;
+}
+.g-sub {
+  font:
+    400 1.08rem/1.7 "Poppins",
+    sans-serif;
+  margin: 10px 0 0;
+}
+.g-part {
+  margin-top: 60px;
+}
+.g-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(201, 168, 92, 0.35);
+}
+.g-head h3 {
+  font:
+    600 clamp(1.4rem, 2.2vw, 1.75rem) "Poppins",
+    sans-serif;
+  color: #d2bc76;
+  margin: 0;
+}
+.g-head p {
+  margin: 6px 0 0;
+}
+.g-sci {
+  font:
+    600 0.92rem "Poppins",
+    sans-serif;
+  color: #082820;
+  background: #fef9e0;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.g-sci:hover {
+  background: #d2bc76;
+}
+.g-lbl {
+  font:
+    600 0.74rem "Poppins",
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d2bc76;
+  margin: 30px 0 14px;
+}
+.g-blk {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 30px;
+}
+.g-blk li {
+  position: relative;
+  font:
+    500 0.88rem "Poppins",
+    sans-serif;
+  color: #fef9e0;
+  border: 1px solid #d2bc76;
+  border-radius: 6px;
+  padding: 8px 14px;
+}
+.g-blk li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -22px;
+  top: 50%;
+  transform: translateY(-52%);
+  color: #d2bc76;
+  font-size: 0.95rem;
+}
+@media (max-width: 860px) {
+  .g-nav {
+    grid-template-columns: 1fr;
+  }
+  .g-nav a {
+    padding: 20px 0;
+  }
+  .g-nav a + a {
+    border-left: 0;
+    border-top: 1px solid rgba(201, 168, 92, 0.35);
+  }
+  .g-blk {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .g-blk li::after {
+    content: "↓" !important;
+    right: auto !important;
+    left: 14px;
+    top: auto !important;
+    bottom: -22px;
+    transform: none !important;
+  }
+  .g-top {
+    padding: 68px 0 60px;
+  }
+}
+.h-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+.h-card {
+  margin: 0;
+  width: 170px;
+}
+.h-card img {
+  display: block;
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  background: #fef9e0;
+}
+.h-card figcaption {
+  margin-top: 10px;
+}
+.h-card b {
+  display: block;
+  font:
+    600 0.95rem/1.35 "Poppins",
+    sans-serif;
+  color: #fef9e0;
+}
+.h-card small {
+  display: block;
+  margin-top: 2px;
+  font:
+    400 0.83rem "Poppins",
+    sans-serif;
+  color: #d2bc76;
+}
+.g-part .g-lbl:first-of-type {
+  margin-top: 28px;
+}
+.h-row + .g-lbl {
+  margin-top: 34px;
+}
+@media (max-width: 600px) {
+  .h-row {
+    gap: 16px;
+  }
+  .h-card,
+  .h-card img {
+    width: 150px;
+  }
+  .h-card img {
+    height: 150px;
+  }
+}
+.g-core {
+  padding-top: 30px;
+  border-top: 1px solid rgba(214, 180, 106, 0.35);
+}
+.g-core h2 {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+}
+.g-core > p {
+  margin-top: 5px;
+}
+.g-nav {
+  border: 0;
+}
+.g-nav a,
+.g-nav a:first-child {
+  border: 1px solid #d2bc76;
+  border-radius: 6px;
+  font-size: 1.02rem;
+  background: #082820;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.g-nav a + a {
+  border-left: 1px solid #d2bc76;
+}
+.g-nav a:hover {
+  color: #fef9e0;
+}
+@media (max-width: 860px) {
+  .g-nav {
+    gap: 12px;
+  }
+  .g-nav a,
+  .g-nav a:first-child {
+    padding: 14px 18px;
+  }
+  .g-nav a + a {
+    border-top: 1px solid #d2bc76;
+  }
+  .g-top {
+    padding: 56px 0 44px;
+  }
+}
+.g-top {
+  padding: 61px 0 40px;
+}
+.g-intro {
+  margin-top: 14px;
+}
+.g-core,
+.g-part.eh {
+  margin-top: 27px;
+}
+.g-nav {
+  margin-top: 17px;
+  gap: 16px;
+}
+.g-nav a,
+.g-nav a:first-child {
+  padding: 13px 20px 14px;
+  justify-content: center;
+  gap: 5px;
+  min-height: 0;
+}
+#d01.g-sec {
+  border-top: 0;
+  padding-top: 58px;
+}
+#d01 .g-sub {
+  margin-top: 9px;
+}
+.g-part.eh + .g-part.eh {
+  margin-top: 52px;
+}
+.eh .g-head h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+}
+.eh .g-head p {
+  font-size: 1.03rem;
+  margin-top: 6px;
+}
+.eh .g-sci {
+  padding: 10px 22px;
+  font-size: 0.92rem;
+}
+.eh .g-lbl {
+  text-align: left;
+  margin: 22px 0 14px;
+}
+.eh .h-row {
+  justify-content: flex-start;
+  gap: 20px;
+}
+.eh .h-card {
+  width: 132px;
+  text-align: left;
+}
+.eh .h-card img {
+  width: 122px;
+  height: 122px;
+  margin: 0;
+  border-width: 1px;
+  border-radius: 6px;
+}
+.eh .h-card figcaption {
+  margin-top: 7px;
+}
+.eh .h-card b {
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+.eh .h-card small {
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+.eh .h-row + .g-lbl {
+  margin-top: 19px;
+}
+.eh .g-blk {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+.eh .g-blk li {
+  padding: 7px 14px;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .eh .g-blk {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 860px) {
+  .eh .g-head {
+    padding-right: 0;
+  }
+  .eh .h-row {
+    gap: 16px;
+  }
+  .eh .h-card {
+    width: 104px;
+  }
+  .eh .h-card img {
+    width: 100px;
+    height: 100px;
+  }
+  .eh .g-blk {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .eh .g-blk li {
+    white-space: normal;
+  }
+  #d01.g-sec {
+    padding-top: 44px;
+  }
+}
+#d02.g-sec,
+#d03.g-sec {
+  padding-top: 64px;
+}
+.eh .g-head > div {
+  flex: 1 1 auto;
+}
+.eh .g-sci {
+  flex: none;
+}
+@media (max-width: 860px) {
+  .eh .g-head {
+    flex-wrap: wrap;
+  }
+}
+.g-note2 {
+  margin: 14px 0 0;
+  font:
+    400 0.95rem/1.6 "Poppins",
+    sans-serif;
+  color: #e9e2c8;
+  max-width: 72ch;
+}
+#d03 .h-row {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 20px;
+}
+#d03 .h-card {
+  width: 155px;
+  flex: none;
+}
+#d03 .h-card img {
+  width: 155px;
+  height: 155px;
+}
+#d03 .h-card:last-child {
+  width: 240px;
+}
+#d03 .h-card:last-child img {
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+}
+#d03 .h-card b {
+  font-size: 0.9rem;
+}
+#d03 .h-card small {
+  font-size: 0.78rem;
+}
+.g-end.g-sec {
+  background: #082820;
+  border-top: 1px solid rgba(201, 168, 92, 0.35);
+  padding: 64px 0 72px;
+}
+@media (max-width: 1100px) {
+  #d03 .h-row {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  #d03 .h-card {
+    width: 150px;
+    height: auto;
+  }
+  #d03 .h-card img {
+    width: 150px;
+    height: 150px;
+  }
+  #d03 .h-card:last-child,
+  #d03 .h-card:last-child img {
+    width: 100%;
+    max-width: 320px;
+  }
+  #d03 .h-card:last-child img {
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+.g-blk li:last-child::after {
+  content: none !important;
+}
+.g-desc {
+  margin: 0;
+  font:
+    400 1.02rem/1.65 "Poppins",
+    sans-serif;
+  color: #e9e2c8;
+}
+#d01.g-sec,
+#d03.g-sec {
+  background: #0d3a2c;
+}
+#d02.g-sec {
+  background: #082820;
+}
+.g-req {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  border: 1px solid rgba(201, 168, 92, 0.55);
+  border-radius: 12px;
+  padding: 30px 36px;
+  background: rgba(6, 42, 39, 0.35);
+}
+.g-req-eye {
+  margin: 0 0 6px;
+  font:
+    600 0.78rem "Poppins",
+    sans-serif;
+  text-transform: uppercase;
+  color: #d2bc76;
+}
+.g-req-txt {
+  margin: 0;
+  font:
+    400 1.02rem/1.6 "Poppins",
+    sans-serif;
+  color: #e9e2c8;
+  max-width: 60ch;
+}
+.g-req .g-sci {
+  flex: none;
+}
+@media (max-width: 760px) {
+  .g-req {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 22px;
+  }
+}
+.eh .g-head,
+.g-part .g-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 16px;
+  padding: 0 0 22px;
+}
+.eh .g-head > div,
+.g-part .g-head > div {
+  max-width: 72ch;
+}
+.g-part .g-head .g-sci {
+  margin: 0;
+}
+.g-part .g-lbl {
+  margin: 26px 0 14px;
+}
+.g-part .arch + .g-lbl,
+.g-part .h-row + .g-lbl {
+  margin-top: 32px;
+}
+.g-part + .g-part {
+  margin-top: 56px;
+}
+.g-sec {
+  padding-bottom: 72px;
+}
+.arch {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+.arch-grp {
+  display: flex;
+  flex-direction: column;
+}
+.arch-sub {
+  margin: 0 0 10px;
+  font:
+    500 0.8rem "Poppins",
+    sans-serif;
+  letter-spacing: 0.08em;
+  color: #e9e2c8;
+}
+.arch-arrow {
+  align-self: flex-start;
+  margin-top: 106px;
+  font:
+    400 1.6rem "Poppins",
+    sans-serif;
+  color: #d2bc76;
+  line-height: 1;
+}
+#d03 .arch {
+  gap: 16px;
+}
+#d03 .arch .h-row {
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+#d03 .arch .h-row .h-card:last-child {
+  width: 155px;
+}
+#d03 .arch .h-row .h-card:last-child img {
+  width: 155px;
+  height: 155px;
+  object-fit: contain;
+}
+#d03 .arch-sys .h-card {
+  width: 240px;
+}
+#d03 .arch-sys .h-card img {
+  width: 240px;
+  height: 240px;
+}
+@media (max-width: 1180px) {
+  .arch {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .arch-arrow {
+    margin: 0;
+    transform: rotate(90deg);
+  }
+  #d03 .arch .h-row {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  #d03 .arch .h-row .h-card:last-child {
+    width: 150px;
+    height: auto;
+  }
+  #d03 .arch .h-row .h-card:last-child img {
+    width: 150px;
+    height: 150px;
+  }
+  #d03 .arch-sys .h-card,
+  #d03 .arch-sys .h-card img {
+    width: 100%;
+    max-width: 320px;
+  }
+  #d03 .arch-sys .h-card img {
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+.g-nav a {
+  border: 1px solid rgba(201, 168, 92, 0.18) !important;
+  background: rgba(4, 31, 29, 0.35);
+}
+.g-nav a:hover {
+  background: #0f4a3f;
+  border-color: rgba(201, 168, 92, 0.4) !important;
+}
+.h-card img {
+  border: 0 !important;
+  border-radius: 8px;
+}
+.g-req {
+  border-color: rgba(201, 168, 92, 0.28);
+}
+.g-sub {
+  color: #d2bc76 !important;
+}
+#d02.g-sec,
+.g-end.g-sec {
+  background: #fef9e0 !important;
+  border-top: 0;
+}
+#d02 .g-blk li::after,
+#d02 .g-eye,
+#d02 .g-head h3,
+#d02 .g-lbl,
+#d02 .h-card small {
+  color: #8c6d28;
+}
+#d02 .h-card b {
+  color: #082820;
+}
+#d02 .g-sub {
+  color: #8c6d28 !important;
+}
+#d02 .g-head p,
+#d02 .g-note2 {
+  color: #263e33;
+}
+#d02 .g-head {
+  border-bottom-color: rgba(6, 42, 39, 0.15);
+}
+#d02 .g-sci {
+  background: #082820;
+}
+#d02 .g-sci:hover,
+.g-end .g-sci:hover {
+  background: #d2bc76 !important;
+  border-color: #d2bc76 !important;
+  color: #082820 !important;
+}
+#d02 .g-blk li {
+  color: #082820;
+  border-color: rgba(168, 130, 46, 0.75);
+}
+#d03.g-sec {
+  border-top: 0;
+}
+.g-end .g-req {
+  background: #f0e8cf;
+  border-color: rgba(168, 130, 46, 0.35);
+}
+.g-end .g-req-eye {
+  color: #8c6d28;
+}
+.g-end .g-req-txt {
+  color: #263e33;
+}
+.g-end .g-sci {
+  background: #082820;
+}
+#d01 .h-card {
+  width: 155px;
+}
+#d01 .h-card img {
+  width: 145px;
+  height: 145px;
+}
+#d01 .h-row {
+  gap: 22px;
+}
+#d02 .h-card img {
+  width: 155px;
+  height: 155px;
+}
+@media (max-width: 860px) {
+  #d01 .h-card,
+  #d02 .h-card {
+    width: 120px;
+  }
+  #d01 .h-card img,
+  #d02 .h-card img {
+    width: 112px;
+    height: 112px;
+  }
+  #d01 .h-row,
+  #d02 .h-row {
+    gap: 16px;
+  }
+}
+#d02 .h-card {
+  width: auto;
+}
+#d02 .h-row {
+  gap: 22px;
+}
+#d02 .h-card img {
+  box-sizing: content-box;
+  padding: 10px;
+  background: #ece1c3;
+  border-radius: 6px;
+  box-shadow: 0 1px 6px rgba(6, 42, 39, 0.12);
+  object-fit: contain;
+}
+:root {
+  --tg-gold: #d2bc76;
+  --cream: #fef9e0;
+  --dark-green: #082820;
+}
+a,
+body,
+button,
+figcaption,
+li,
+p,
+small {
+  font-family: "Poppins", sans-serif !important;
+}
+main h1:not(.big) {
+  font-size: 2.75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+}
+.g-core h2,
+.g-sec h2 {
+  font-weight: 600 !important;
+}
+.g-sec h2 {
+  font-size: 2.5rem !important;
+  line-height: 1.15 !important;
+}
+.g-core h2 {
+  font-size: 1.5rem !important;
+}
+.g-eye,
+.g-req-eye,
+.g-sec h3 {
+  font-size: 1.75rem !important;
+  font-weight: 600 !important;
+}
+.g-eye,
+.g-req-eye {
+  font-size: 0.8125rem !important;
+  letter-spacing: 0.14em !important;
+}
+.arch-sub,
+.g-lbl {
+  font-size: 0.75rem !important;
+}
+.g-intro,
+.g-sub {
+  font-size: 1.125rem !important;
+  line-height: 1.65 !important;
+}
+.g-core p,
+.g-desc,
+.g-head p,
+.g-note2,
+.g-req-txt {
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+}
+#d01 h2,
+#d03 h2,
+.g-top h1 {
+  color: #d2bc76 !important;
+  background: linear-gradient(180deg, #e3d6a4 0, #c4ae66 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#d01 .g-head h3,
+#d03 .g-head h3,
+.g-core h2 {
+  color: #fef9e0 !important;
+}
+#d02 h2 {
+  color: #082820 !important;
+}
+#d02 .g-sci,
+.g-end .g-sci {
+  background: #18563f !important;
+  border-color: #18563f !important;
+  color: #fef9e0 !important;
+}
+html {
+  scroll-padding-top: 88px;
+}
+
+/* Dec 13k: Technology page refinements */
+.g-nav a { border-color: rgba(210, 188, 118, 0.45) !important; transition: border-color 0.2s, background-color 0.2s, transform 0.2s; }
+.g-nav a:hover, .g-nav a:focus-visible { border-color: #d2bc76 !important; background-color: rgba(210, 188, 118, 0.08); transform: translateY(-2px); outline: none; }
+.g-nav a:focus-visible { box-shadow: 0 0 0 2px #d2bc76; }
+@media (min-width: 861px) {
+  #d01 .h-row, #d02 .h-row { gap: 28px; }
+  #d01 .h-card { width: 190px; }
+  #d01 .h-card img { width: 185px; height: 185px; }
+  #d01 .h-row-lg .h-card { width: 225px; }
+  #d01 .h-row-lg .h-card img { width: 220px; height: 220px; }
+  #d02 .h-card { max-width: 215px; }
+  #d02 .h-card img { width: 195px; height: 195px; }
+  #d02 .h-row-lg .h-card { width: 225px; max-width: 225px; }
+  #d02 .h-row-lg .h-card img { width: 220px; height: 220px; }
+}
+@media (min-width: 601px) {
+  #d03 .arch-sys .h-card { width: 270px; }
+  #d03 .arch-sys .h-card img { width: 270px; height: 270px; }
+}
+@media (min-width: 1281px) {
+  #d03 .arch { gap: 12px; }
+  #d03 .arch .h-row .h-card, #d03 .arch .h-row .h-card:last-child { width: 150px; }
+  #d03 .arch .h-row .h-card img, #d03 .arch .h-row .h-card:last-child img { width: 150px; height: 150px; }
+}
+@media (max-width: 1280px) {
+  .arch { flex-direction: column; gap: 12px; }
+  .arch-arrow { margin: 0; transform: rotate(90deg); }
+  #d03 .arch .h-row { flex-wrap: wrap; }
+}
+
+/* Dec 13l: thin muted-gold frames on the section 02 photos; compact closing */
+#d02 .h-card img { padding: 0 !important; border: 1.5px solid rgba(179, 154, 82, 0.6) !important; box-shadow: none !important; background: #fef9e0 !important; border-radius: 8px !important; }
+.closing { padding: 38px 0 !important; }
+
+/* Dec 14: eight menu links fit on one line on smaller laptops */
+@media (min-width: 901px) and (max-width: 1199px) {
+  #menu { gap: 14px !important; }
+  #menu a { font-size: 0.85rem !important; white-space: nowrap; }
+  #menu a.lab { padding-left: 14px !important; padding-right: 14px !important; }
+  header .brand, header .brand * { white-space: nowrap; }
+}
+
+/* Dec 19: larger component cards, complete system below */
+#d03 .arch { flex-direction: column !important; gap: 14px !important; }
+#d03 .arch-arrow { margin: 0 !important; transform: rotate(90deg); align-self: flex-start; }
+#d03 .arch .h-row { flex-wrap: wrap !important; gap: 18px !important; }
+#d03 .arch .h-row .h-card, #d03 .arch .h-row .h-card:last-child { width: 206px !important; }
+#d03 .arch .h-row .h-card img, #d03 .arch .h-row .h-card:last-child img { width: 206px !important; height: 206px !important; object-fit: contain; }
+@media (max-width: 1100px) {
+  #d03 .arch .h-row .h-card, #d03 .arch .h-row .h-card:last-child { width: 180px !important; }
+  #d03 .arch .h-row .h-card img, #d03 .arch .h-row .h-card:last-child img { width: 180px !important; height: 180px !important; }
+}
+@media (max-width: 600px) {
+  #d03 .arch .h-row .h-card, #d03 .arch .h-row .h-card:last-child { width: calc(50% - 9px) !important; }
+  #d03 .arch .h-row .h-card img, #d03 .arch .h-row .h-card:last-child img { width: 100% !important; height: auto !important; aspect-ratio: 1/1; }
+}
+
+/* Dec 19: centered complete system */
+#d03 .arch { align-items: stretch !important; }
+#d03 .arch-arrow { align-self: center !important; }
+#d03 .arch-sys { align-items: center; text-align: center; }
+#d03 .arch-sys .h-card { width: 340px !important; max-width: 100%; }
+#d03 .arch-sys .h-card img { width: 340px !important; height: 340px !important; max-width: 100%; object-fit: cover; padding: 0 !important; border: 1.5px solid rgba(179,154,82,.6) !important; border-radius: 8px !important; background: none !important; }
+#d03 .arch-sys figcaption { text-align: center; }
+@media (max-width: 600px) { #d03 .arch-sys .h-card img { height: auto !important; aspect-ratio: 1/1; } }
+#d03 .arch-sys .h-card img { height: auto !important; aspect-ratio: 905 / 1125 !important; object-fit: cover; }
+</style>
+</head>
+<body>
+
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="lockup" href="index.html" aria-label="TerraGuard home">
+      <img class="logo-img" src="images/terraguard-logo.webp" alt="" width="34" height="68">
+      <span class="rule" aria-hidden="true"></span>
+      <span class="word">TERRAGUARD <em>EARTH</em></span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="technology.html" aria-current="page">Technology</a>
+      <a href="impact.html">Impact</a>
+      <a href="media.html">Media</a>
+      <a href="blog.html">Blog</a>
+      <a class="lab" href="contact.html">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="g-top" aria-labelledby="gTitle">
+    <div class="wrap">
+      <h1 id="gTitle">The Technologies Behind TerraGuard Earth</h1>
+      <p class="g-intro">From harvesting human motion and ambient energy to intelligent sensing and environmental monitoring, these technologies form the foundation of TerraGuard Earth.</p>
+      <div class="g-core">
+        <h2>Core Technologies</h2>
+        <p>The science and engineering behind how these technologies work.</p>
+        <nav class="g-nav" aria-label="Core technologies">
+          <a href="#d01"><span>01</span>Energy Harvesting</a>
+          <a href="#d02"><span>02</span>Environmental Sensing</a>
+          <a href="#d03"><span>03</span>Multi-Sensor Fusion &amp; Edge Intelligence</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-sec" id="d01" aria-labelledby="g01">
+    <div class="wrap">
+      <h2 id="g01">Energy Harvesting Technology</h2>
+      <p class="g-sub">Converting human motion and ambient mechanical energy into electrical energy.</p>
+
+      <div class="g-part eh">
+        <div class="g-head"><div><h3>Piezoelectric Harvesting</h3><p>Generating electrical energy from mechanical stress through the piezoelectric effect.</p></div><a class="g-sci" href="piezo-effect.html">Explore the Science &rarr;</a></div>
+        <p class="g-lbl">Engineering Applications</p>
+        <div class="h-row h-row-lg"><figure class="h-card"><img src="images/tech-smart-shoe-insoles.webp?v=1219" alt="Smart Shoe Insoles" loading="lazy"><figcaption><b>Smart Shoe Insoles</b></figcaption></figure><figure class="h-card"><img src="images/tech-energy-harvesting-floor-tile.webp?v=1219" alt="Energy-Harvesting Floor Tile" loading="lazy"><figcaption><b>Energy&#8209;Harvesting Floor Tile</b></figcaption></figure><figure class="h-card"><img src="images/tech-energy-harvesting-chair.webp?v=1219" alt="Energy-Harvesting Chair" loading="lazy"><figcaption><b>Energy&#8209;Harvesting Chair</b></figcaption></figure></div>
+        <p class="g-lbl">Energy Harvesting Mechanism</p>
+        <ol class="g-blk"><li>Human motion</li><li>Piezoelectric transducers</li><li>Bridge rectifier</li><li>Capacitor</li><li>Energy storage</li></ol>
+      </div>
+
+      <div class="g-part eh">
+        <div class="g-head"><div><h3>Triboelectric Harvesting</h3><p>Generating electricity through contact electrification and electrostatic induction.</p></div><a class="g-sci" href="triboelectric.html">Explore the Science &rarr;</a></div>
+        <p class="g-lbl">Engineering Applications</p>
+        <div class="h-row h-row-lg"><figure class="h-card"><img src="images/tech-wm-teng.webp?v=1219" alt="WM-TENG" loading="lazy"><figcaption><b>WM-TENG</b><small>Wearable Microgrid Shirt</small></figcaption></figure><figure class="h-card"><img src="images/tech-f-teng.webp?v=1219" alt="F-TENG" loading="lazy"><figcaption><b>F-TENG</b><small>Fabric Generator</small></figcaption></figure><figure class="h-card"><img src="images/tech-a-teng.webp?v=1219" alt="A-TENG" loading="lazy"><figcaption><b>A-TENG</b><small>Automated Triboelectric Generator</small></figcaption></figure></div>
+        <p class="g-lbl">Energy Harvesting Mechanism</p>
+        <ol class="g-blk"><li>Mechanical motion</li><li>Contact &amp; separation</li><li>Charge transfer</li><li>Electrostatic induction</li><li>Electrical output</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-sec" id="d02" aria-labelledby="g02">
+    <div class="wrap">
+      <h2 id="g02">Self-Powered Environmental Sensing</h2>
+      <p class="g-sub">Transforming environmental motion into electrical energy for autonomous sensing.</p>
+
+      <div class="g-part eh">
+        <div class="g-head"><div><h3>Automated Triboelectric Harvesting</h3><p>Automated triboelectric generators harvest ambient energy from the swaying branches of trees, converting it into electricity for low-power environmental sensors.</p></div><a class="g-sci" href="tg-teng.html">Explore the Science &rarr;</a></div>
+        <p class="g-lbl">Engineering Applications</p>
+        <div class="h-row h-row-lg"><figure class="h-card"><img src="images/tech-a3d-teng.webp?v=1219" alt="A3D-TENG connected to the EWDS sensing box with a power bank and a plant simulating swaying branches" loading="lazy"><figcaption><b>A3D-TENG</b><small>Energy harvesting from simulated swaying branches for EWDS</small></figcaption></figure><figure class="h-card"><img src="images/tech-tg-teng-tree.webp?v=1219" alt="TG-TENG copper cylinder harvester hanging in a tree canopy" loading="lazy"><figcaption><b>TG-TENG</b><small>Tree-mounted energy harvester</small></figcaption></figure><figure class="h-card"><img src="images/tech-tg-teng.webp?v=1219" alt="TG-TENG beside the TerraGuard unit with camera and solar panel" loading="lazy"><figcaption><b>TG-TENG + TerraGuard</b><small>Ambient energy harvesting complementing solar power</small></figcaption></figure><figure class="h-card"><img src="images/tech-tg-teng-outdoor.webp?v=1219" alt="TG-TENG mounted on a tree with a solar panel, sensor enclosure and wind sensors" loading="lazy"><figcaption><b>Tree-Mounted Sensing Station</b><small>Integrated energy harvesting and environmental sensing</small></figcaption></figure></div>
+        <p class="g-lbl">Hybrid Energy System Mechanism</p>
+        <ol class="g-blk"><li>Wind-driven motion</li><li>TG-TENG</li><li>Rectifier</li><li>Supercapacitor + boost converter</li><li>TerraGuard</li></ol>
+        <p class="g-note2">TG-TENG complements solar energy, helping sustain wildfire detection and environmental monitoring during prolonged low-light conditions.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="g-sec" id="d03" aria-labelledby="g03">
+    <div class="wrap">
+      <h2 id="g03">TerraGuard Wildfire Detection Technology</h2>
+      <p class="g-sub">Ground-based intelligence for pre-visible wildfire detection.</p>
+
+      <div class="g-part eh">
+        <div class="g-head"><div><p class="g-desc">TerraGuard integrates ground-level environmental sensing, thermal and optical imaging, and edge AI to detect early combustion signals through multi-sensor fusion.</p></div><a class="g-sci" href="early-combustion.html">Explore the Science &rarr;</a></div>
+        <p class="g-lbl">Engineering Architecture</p>
+        <div class="arch"><div class="arch-grp"><p class="arch-sub">Components</p><div class="h-row"><figure class="h-card"><img src="images/tech-terrasense.webp?v=1219" alt="TerraSense" loading="lazy"><figcaption><b>TerraSense</b></figcaption></figure><figure class="h-card"><img src="images/tech-terravision.webp?v=1219" alt="TerraVision" loading="lazy"><figcaption><b>TerraVision</b></figcaption></figure><figure class="h-card"><img src="images/tech-command-center.webp?v=1219" alt="Command Center" loading="lazy"><figcaption><b>Command Center</b></figcaption></figure><figure class="h-card"><img src="images/tech-terranet.webp?v=1219" alt="TerraNet" loading="lazy"><figcaption><b>TerraNet</b></figcaption></figure><figure class="h-card"><img src="images/tech-power-module.webp?v=1219" alt="Power Module" loading="lazy"><figcaption><b>Power Module</b></figcaption></figure></div></div><span class="arch-arrow" aria-hidden="true">&rarr;</span><div class="arch-grp arch-sys"><p class="arch-sub">System Overview</p><figure class="h-card"><img src="images/tech-terraguard.webp?v=1219c" alt="TerraGuard" loading="lazy"><figcaption><b>TerraGuard</b><small>Ground-Based Wildfire Detection System</small></figcaption></figure></div></div>
+        <p class="g-lbl">Multi-Sensor Detection Mechanism</p>
+        <ol class="g-blk"><li>Environmental Sensing</li><li>Adaptive Baseline</li><li>Visual / Thermal Verification</li><li>Edge Fusion</li><li>TerraNet Alert</li></ol>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="ria4" aria-labelledby="riaT">
+    <div class="wrap">
+      <h2 id="riaT">Research in Action</h2>
+      <p class="ria4-sub">Advancing early wildfire detection through scientific experimentation.</p>
+
+      <div class="rw">
+        <div class="rw-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="#D2BC76" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg><h3>Controlled Indoor Testing</h3><p>Evaluating early combustion signatures and multi-sensor detection under limited flame visibility.</p></div>
+        <div class="rw-imgs">
+          <img class="p" src="images/ria-indoor-setup-680.webp" srcset="images/ria-indoor-setup-340.webp 340w, images/ria-indoor-setup-680.webp 680w" sizes="(max-width:860px) 45vw, 180px" alt="TerraGuard indoor testing setup">
+          <img class="q" src="images/ria-candle-sq.webp" alt="Candle flame hidden between wooden barriers">
+          <img class="d" src="images/ria-dashboard-indoor.webp" alt="TerraGuard dashboard showing a fused fire alert during the indoor test">
+        </div>
+      </div>
+
+      <div class="rw">
+        <div class="rw-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="#D2BC76" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l-5 8h3l-3 5h10l-3-5h3z"/><path d="M8 16v5M16 6l-3.5 6h2.5l-3 4.5h8L17 12h2.5z"/><path d="M16 16.5V21"/></svg><h3>Outdoor Field Testing</h3><p>Evaluating detection performance across measured distances under natural environmental conditions.</p></div>
+        <div class="rw-imgs">
+          <img class="o1" src="images/ria-outdoor-field.webp" alt="TerraGuard units beside a controlled fire with an extinguisher">
+          <img class="o2" src="images/ria-dashboard-outdoor2.webp" alt="TerraGuard dashboard showing a fused fire alert during the outdoor test">
+        </div>
+      </div>
+
+      <div class="rw-stats">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#1E6B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><b>2, 4 &amp; 8 m</b><span>Tested distances</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#1E6B4E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg><p><b>Under 5 sec</b><span>Signal-to-alert latency</span></p></div>
+        <div><em>Controlled experimental results.<br>Further field validation is ongoing.</em></div>
+      </div>
+    </div>
+  </section>
+<style>
+.ria4{background:#FEF9E0;padding:80px 0;color:#0E3B2E;text-align:center}
+.ria4 h2{font:700 clamp(30px,3.6vw,42px) "Poppins",sans-serif;color:#0E3B2E;margin:0}
+.ria4-sub{font-size:18px;margin:10px 0 0;opacity:.85}
+.rw{display:flex;align-items:stretch;gap:14px;margin-top:40px;background:#fff9ec;border:1px solid rgba(8,40,32,.12);border-radius:16px;padding:14px;box-shadow:0 3px 8px rgba(8,40,32,.06)}
+.rw-lbl{flex:0 0 270px;background:#0E3B2E;color:#FEF9E0;border-radius:12px;padding:26px 34px 26px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
+.rw-lbl svg{width:40px;height:40px;margin-bottom:10px}
+.rw-lbl h3{font:600 22px/1.25 "Poppins",sans-serif;margin:0;color:#FEF9E0}
+.rw-lbl h3::after{content:"";display:block;width:44px;height:3px;background:#C9A94F;margin:12px auto}
+.rw-lbl p{font-size:15px;line-height:1.55;margin:0;opacity:.92}
+.rw-imgs{flex:1;display:flex;gap:12px;align-items:stretch;min-width:0}
+.rw-imgs img{height:300px;object-fit:cover;border-radius:10px;border:1px solid rgba(8,40,32,.2);display:block;min-width:0}
+.rw-imgs .p{flex:1} .rw-imgs .q{flex:0.9} .rw-imgs .d{flex:0 0 auto;aspect-ratio:1291/872;object-fit:cover}
+.rw-imgs .o1{flex:1;object-position:50% 70%;height:380px} .rw-imgs .o2{height:380px} .rw-imgs .o2{flex:0 0 auto;aspect-ratio:1004/678;object-fit:cover;height:380px}
+.rw-stats{display:grid;grid-template-columns:1fr 1fr 1.2fr;align-items:center;margin-top:44px}
+.rw-stats>div{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 18px}
+.rw-stats>div+div{border-left:2px solid rgba(201,169,79,.7)}
+.rw-stats svg{width:44px;height:44px;flex:none}
+.rw-stats p{margin:0;text-align:left;display:flex;flex-direction:column}
+.rw-stats b{font:600 28px "Poppins",sans-serif;color:#0E3B2E}
+.rw-stats span{font-size:16px}
+.rw-stats em{font-size:15px;line-height:1.6;opacity:.85}
+@media(max-width:860px){.rw{flex-direction:column}.rw-lbl{flex:none;clip-path:none;padding:22px}.rw-imgs{flex-wrap:wrap}.rw-imgs img{height:220px}.rw-imgs .d{flex:1 1 100%;height:auto}.rw-stats{grid-template-columns:1fr}.rw-imgs .o1{height:300px;flex:1 1 100%}.rw-imgs .o2{height:auto;width:100%;flex:1 1 100%}.rw-stats>div+div{border-left:0;border-top:2px solid rgba(201,169,79,.7)}}
+</style>
+
+
+  <section class="apx" aria-labelledby="apT">
+    <div class="wrap">
+      <h2 id="apT">From Technology to Applications</h2>
+      <p class="apx-sub">Where this research could make a difference.</p>
+      <p class="apx-intro">Across energy harvesting, self-powered sensing and wildfire detection, TerraGuard Earth&rsquo;s technologies could help address environmental challenges in diverse settings.</p>
+      <div class="ap-grid"><article class="ap-card"><img src="images/app-wui.webp" alt=""><div class="ap-body"><h3>Wildland–Urban Interface Protection</h3><p>Advancing early wildfire detection before flames become visible, supporting timely intervention and safer, more resilient communities.</p></div></article><article class="ap-card"><img src="images/app-forest.webp" alt=""><div class="ap-body"><h3>Forest &amp; Ecosystem Monitoring</h3><p>Advancing environmental sensing to understand changing atmospheric conditions, supporting ecosystem protection and long-term environmental health.</p></div></article><article class="ap-card"><img src="images/app-remote.webp" alt=""><div class="ap-body"><h3>Self-Powered Remote Sensing</h3><p>Using ambient energy from natural surroundings to support long-term environmental monitoring in remote and off-grid locations.</p></div></article><article class="ap-card"><img src="images/app-everyday-preview.webp" alt=""><div class="ap-body"><h3>Sustainable Energy Harvesting</h3><p>Harnessing human movement and ambient environmental energy to support wearable electronics, health-monitoring sensors and other low-power devices.</p></div></article></div>
+    </div>
+  </section>
+<style>
+.apx{background:#0E3B2E;padding:80px 0;text-align:center;color:#FEF9E0}
+.apx h2{font:700 clamp(30px,3.6vw,42px) "Poppins",sans-serif;color:#FEF9E0;margin:0}
+.apx-sub{font-size:18px;color:#D2BC76;margin:10px 0 0}
+.apx-intro{font-size:18px;line-height:1.7;max-width:820px;margin:14px auto 0}
+.ap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px}
+.ap-card{background:#FEF9E0;color:#0E3B2E;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.ap-card img{width:100%;height:200px;object-fit:cover;display:block}
+.ap-body{padding:20px 18px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;flex:1}
+.ap-tag{font:600 11.5px "Poppins",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#9a7b2c;text-decoration:none;border-bottom:1px solid rgba(201,169,79,.6)}
+.ap-tag:hover{color:#0E3B2E}
+.ap-card h3{font:600 19px/1.3 "Poppins",sans-serif;margin:0;color:#0E3B2E}
+.ap-card p{font-size:15.5px;line-height:1.6;margin:0}
+.ap-card img{width:100%;height:190px;object-fit:cover;display:block}.ap-ph{height:190px;display:flex;align-items:center;justify-content:center;background:#e6dfc2;color:#7a6a3a;font:500 14px "Poppins",sans-serif}
+.apx-note{font-size:14px;font-style:italic;opacity:.8;margin-top:32px}
+@media(max-width:1000px){.ap-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.ap-grid{grid-template-columns:1fr}}
+</style>
+
+<section class="g-sec g-end" aria-label="Technical details">
+    <div class="wrap"><div class="g-req"><div><p class="g-req-eye">Technical Documentation</p><p class="g-req-txt">Additional technical information, system architectures, and selected documentation may be available upon request.</p></div><a class="g-sci" href="contact.html?topic=paper">Request Technical Information &rarr;</a></div></div>
+  </section>
+  <section class="closing" aria-label="Closing statement">
+    <div class="wrap"><p>Built on Innovation. <span>Driven Forward by Collaboration.</span></p></div>
+  </section>
+</main>
+
+<footer class="tg-foot2">
+  <div class="wrap">
+    <a class="f2-brand" href="index.html"><img src="images/terraguard-logo.webp" alt="" width="24" height="48"><span>TERRAGUARD <em>EARTH</em></span></a>
+    <p class="f2-tag">Sensing the Earth. Engineering Tomorrow.</p>
+    <nav class="f2-bar" aria-label="Footer">
+      <a href="mailto:chancellorant@gmail.com" aria-label="Email Anant"><i><svg viewBox="0 0 24 24" fill="none" stroke="#D2BC76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i>Email</a>
+      <a href="https://www.linkedin.com/in/anant-arora-0aaa39383/" target="_blank" rel="noopener" aria-label="Anant on LinkedIn"><i><svg viewBox="0 0 24 24" fill="none" stroke="#D2BC76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></i>LinkedIn</a>
+      <a href="https://github.com/chancellorant" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="#D2BC76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></i>GitHub</a>
+      <a href="contact.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="#D2BC76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i>Contact</a>
+    </nav>
+    <p class="f2-copy">&copy; 2026 TerraGuard Earth. All rights reserved. <span>&middot;</span> <a href="#top">Back to Top &uarr;</a></p>
+  </div>
+</footer>
+
+<script>
+  const b = document.querySelector('.burger'), m = document.getElementById('menu');
+  b.addEventListener('click', () => { const o = m.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  m.addEventListener('click', e => { if (e.target.closest('a')) { m.classList.remove('open'); b.setAttribute('aria-expanded', false); } });</script>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')], dots=[...document.querySelectorAll('.slide-dots button')]; if(!slides.length) return;
+  let i=0, t;
+  function show(n){ slides[i].classList.remove('on'); dots[i].removeAttribute('aria-current'); i=(n+slides.length)%slides.length;
+    slides[i].classList.add('on'); dots[i].setAttribute('aria-current','true'); }
+  function run(){ clearInterval(t); if(!matchMedia('(prefers-reduced-motion: reduce)').matches) t=setInterval(()=>show(i+1),6000); }
+  dots.forEach((d,n)=>d.addEventListener('click',()=>{show(n);run();}));
+  run();
+})();
+</script>
+<script>
+(function(){ const e=document.querySelector('.eco'); if(!e) return;
+  if(!('IntersectionObserver' in window)){ e.classList.add('on'); return; }
+  new IntersectionObserver((en,o)=>{ en.forEach(x=>{ if(x.isIntersecting){ e.classList.add('on'); o.disconnect(); } }); },{threshold:.25}).observe(e);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Triboelectric Energy Harvesting? | TerraGuard Earth</title>
+<meta name="description" content="How triboelectric nanogenerators (TENGs) turn contact and motion into electricity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@keyframes drift {
+  0% {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+:root {
+  --leaf: #138a36;
+  --leaf-2: #3daa55;
+  --brand: #0e6b2c;
+  --deep: #0a3a1f;
+  --mint: #eaf5ec;
+  --bg: #ffffff;
+  --soft: #f4f8f4;
+  --card: #ffffff;
+  --ink: #13261a;
+  --muted: #4e6455;
+  --line: #dce7dd;
+  --sun: #f4c25b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1711;
+    --soft: #102018;
+    --card: #13261b;
+    --ink: #e6f0e8;
+    --muted: #a6bcac;
+    --line: #22392b;
+    --brand: #7fd394;
+    --mint: #153122;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 1.0625rem/1.6 "Source Sans 3",
+    system-ui,
+    sans-serif;
+  background: #082820;
+}
+h1,
+h2 {
+  font-family: "Montserrat", system-ui, sans-serif;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+p {
+  margin: 0 0 1em;
+}
+a {
+  color: inherit;
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+@media (min-width: 760px) {
+  .wrap {
+    padding: 0 32px;
+  }
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap {
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 88px;
+}
+.lockup,
+.menu a {
+  text-decoration: none;
+}
+.lockup,
+.top .wrap {
+  display: flex;
+  align-items: center;
+}
+.lockup {
+  gap: 12px;
+}
+.lockup svg {
+  width: 40px;
+  height: 52px;
+  flex: none;
+}
+.lockup .rule {
+  width: 2px;
+  height: 40px;
+  background: var(--leaf);
+}
+.lockup .word {
+  font:
+    800 1.85rem/1 "Montserrat",
+    sans-serif;
+  letter-spacing: 0.03em;
+}
+.menu {
+  display: flex;
+  gap: 24px;
+}
+.menu a {
+  font:
+    600 0.93rem/1 "Montserrat",
+    sans-serif;
+}
+.menu a:hover,
+.menu a[aria-current] {
+  color: var(--tg-gold);
+}
+.menu .lab,
+footer {
+  background: var(--deep);
+}
+.menu,
+.menu .lab {
+  align-items: center;
+}
+.menu .lab {
+  display: inline-flex;
+  gap: 7px;
+  padding: 10px 16px;
+}
+.menu .lab:hover {
+  background: var(--leaf);
+  background: var(--btn);
+  color: #fff;
+  border-color: var(--tg-gold);
+  background: var(--tg-gold) !important;
+  color: var(--dark-green) !important;
+}
+.burger {
+  display: none;
+  background: 0 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font:
+    600 0.9rem "Montserrat",
+    sans-serif;
+  color: var(--ink);
+}
+@media (max-width: 1020px) {
+  .burger {
+    display: block;
+  }
+  .menu,
+  .menu a {
+    border-bottom: 1px solid var(--line);
+  }
+  .menu {
+    display: none;
+    position: absolute;
+    top: 88px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--bg);
+    padding: 8px 16px 16px;
+  }
+  .menu.open {
+    display: flex;
+  }
+  .menu a {
+    padding: 14px 0;
+  }
+  .menu .lab {
+    margin-top: 12px;
+    justify-content: center;
+    padding: 14px;
+  }
+}
+.lockup .word em {
+  font-style: normal;
+  font-size: 0.62em;
+  letter-spacing: 0.08em;
+  margin-left: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--tg-gold) !important;
+  -webkit-text-fill-color: var(--tg-gold) !important;
+  opacity: 1 !important;
+}
+@media (max-width: 560px) {
+  .lockup .word {
+    font-size: 1.35rem;
+  }
+  .lockup svg {
+    width: 30px;
+    height: 40px;
+  }
+  .lockup .rule {
+    height: 30px;
+  }
+}
+.head {
+  max-width: 700px;
+  margin-bottom: 52px;
+}
+.head p {
+  color: var(--muted);
+  font-size: 1.15rem;
+  margin: 14px 0 0;
+}
+footer {
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 96px;
+}
+footer .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding-top: 64px;
+  padding-bottom: 40px;
+}
+@media (min-width: 900px) {
+  footer .wrap {
+    grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+  }
+}
+footer .lockup .word {
+  color: #fff;
+}
+footer .lockup .rule {
+  background: #7fd394;
+}
+footer li {
+  margin-bottom: 10px;
+}
+footer a {
+  text-decoration: none;
+}
+footer a:hover {
+  color: #7fd394;
+}
+.slide,
+.slides::after {
+  position: absolute;
+  inset: 0;
+}
+.slide {
+  background: center 50% / cover no-repeat;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  transform: scale(1.04);
+}
+.slide.on {
+  opacity: 1;
+  animation: drift 7s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+  .slide.on {
+    animation: none;
+    transform: none;
+  }
+}
+.slides::after {
+  content: "";
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(6, 24, 15, 0.35), rgba(6, 24, 15, 0.15) 70%),
+    rgba(8, 32, 20, 0.5);
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(6, 24, 15, 0.32), rgba(6, 24, 15, 0.08) 70%),
+    rgba(8, 32, 20, 0.34) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 22, 18, 0.82) 0,
+    rgba(10, 22, 18, 0.6) 45%,
+    rgba(10, 22, 18, 0.3) 100%
+  ) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 42, 39, 0.8) 0,
+    rgba(6, 42, 39, 0.62) 50%,
+    rgba(6, 42, 39, 0.48) 100%
+  ) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 42, 39, 0.9) 0,
+    rgba(6, 42, 39, 0.75) 32%,
+    rgba(6, 42, 39, 0.38) 62%,
+    rgba(6, 42, 39, 0.22) 100%
+  ) !important;
+}
+.slide-dots {
+  display: flex;
+  gap: 8px;
+}
+.slide-dots button {
+  width: 34px;
+  height: 4px;
+  border: 0;
+  padding: 0;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+.slide-dots button[aria-current="true"] {
+  background: #8fd14f;
+}
+:root {
+  --gold: #d9bc6a;
+  --gold-2: #f3e3b0;
+  --gold-ink: #c9a94f;
+  --forest: #12201e;
+  --forest-2: #1b2e2a;
+  --btn: #1e6b4e;
+}
+.top {
+  background: var(--forest) !important;
+  backdrop-filter: none;
+}
+.lockup .word,
+.menu a {
+  font-family: "Poppins", sans-serif;
+}
+.lockup .word {
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--gold-ink), var(--gold-2));
+  color: transparent;
+}
+.lockup .rule,
+.slide-dots button[aria-current="true"] {
+  background: var(--gold);
+}
+.menu a {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 400;
+}
+.menu .lab {
+  border: 2px solid #2e8b62;
+  color: #7fd3a6;
+  border-radius: 8px;
+}
+.burger {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+@media (max-width: 1020px) {
+  .menu {
+    background: var(--forest);
+    border-color: rgba(217, 188, 106, 0.18);
+  }
+  .menu a {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+.lockup .logo-img {
+  height: 66px;
+  width: auto;
+  flex: none;
+  display: block;
+}
+@media (max-width: 560px) {
+  .lockup .logo-img {
+    height: 48px;
+  }
+}
+:root {
+  --tg-green: #2fb35a;
+}
+.top {
+  background: var(--dark-green) !important;
+  border-bottom: 1px solid rgba(212, 177, 90, 0.2);
+}
+.lockup .word {
+  background: 0 0 !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--tg-green) !important;
+  -webkit-text-fill-color: var(--tg-green) !important;
+}
+.lockup .rule,
+.slide-dots button[aria-current="true"] {
+  background: var(--tg-gold);
+}
+.menu a {
+  color: var(--cream);
+}
+.menu .lab {
+  border: 2px solid var(--tg-green);
+  border-color: var(--tg-gold) !important;
+  color: var(--cream) !important;
+  background: 0 0 !important;
+}
+@media (max-width: 1020px) {
+  .menu {
+    background: var(--dark-green);
+  }
+}
+:root {
+  --cream: #e9e2c8;
+}
+.eco {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+@media (max-width: 760px) {
+  .slides::after {
+    background: rgba(6, 42, 39, 0.68) !important;
+  }
+}
+.tg-foot2 {
+  background: #082820;
+  border-top: 1px solid rgba(212, 177, 90, 0.25);
+  color: var(--cream);
+  text-align: center;
+}
+.tg-foot2 .wrap {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 0 !important;
+  padding-top: 40px !important;
+  padding-bottom: 26px !important;
+}
+.f2-bar a,
+.f2-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.f2-brand img {
+  height: 46px;
+  width: auto;
+}
+.f2-brand span {
+  font:
+    700 1.5rem "Poppins",
+    sans-serif;
+  color: var(--tg-green);
+  letter-spacing: 0.03em;
+}
+.f2-brand em {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.62em;
+  color: var(--tg-gold);
+  letter-spacing: 0.08em;
+}
+.f2-tag {
+  margin: 8px 0 22px;
+  font:
+    400 1.05rem "Poppins",
+    sans-serif;
+  color: var(--tg-gold);
+}
+.f2-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 40px;
+  padding: 16px 36px;
+  border-radius: 18px;
+  background: #0d3a2c;
+  border: 1px solid rgba(212, 177, 90, 0.22);
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.7);
+}
+.f2-bar a {
+  color: var(--cream);
+  font:
+    400 0.98rem "Poppins",
+    sans-serif;
+}
+.f2-bar i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--tg-gold);
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+.f2-bar i svg {
+  width: 18px;
+  height: 18px;
+}
+.f2-bar a:hover,
+.f2-copy a,
+.f2-copy span {
+  color: var(--tg-gold);
+}
+.f2-bar a:hover i {
+  background: rgba(212, 177, 90, 0.15);
+}
+.f2-copy {
+  margin: 22px 0 0;
+  font:
+    400 0.88rem "Poppins",
+    sans-serif;
+  color: var(--cream);
+  opacity: 0.8;
+}
+.f2-copy span {
+  margin: 0 8px;
+}
+.f2-copy a {
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  .f2-bar {
+    padding: 16px 20px;
+    gap: 14px 24px;
+  }
+  .f2-bar a {
+    flex: 0 0 40%;
+    justify-content: flex-start;
+  }
+  .f2-copy span {
+    display: none;
+  }
+  .f2-copy a {
+    display: block;
+    margin-top: 6px;
+  }
+}
+.slides:has(.tg-slide.on)::after {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 42, 39, 0.92) 0,
+    rgba(6, 42, 39, 0.78) 45%,
+    rgba(6, 42, 39, 0.15) 60%,
+    rgba(6, 42, 39, 0) 100%
+  ) !important;
+}
+@media (max-width: 900px) {
+  .slides:has(.tg-slide.on)::after {
+    background: rgba(6, 42, 39, 0.7) !important;
+  }
+}
+.slides:has(.tg-slide.on)::after {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 42, 39, 0.95) 0,
+    rgba(6, 42, 39, 0.9) 30%,
+    rgba(6, 42, 39, 0.5) 48%,
+    rgba(6, 42, 39, 0) 56%
+  ) !important;
+}
+@media (max-width: 900px) {
+  .slides:has(.tg-slide.on)::after {
+    background: rgba(6, 42, 39, 0.7) !important;
+  }
+}
+footer.tg-foot2 {
+  margin-top: 0 !important;
+}
+.closing,
+.s-right li::before {
+  background: #082820;
+  text-align: center;
+}
+.closing {
+  padding: 64px 0 60px;
+  border-top: 1px solid rgba(212, 177, 90, 0.15);
+}
+.closing p {
+  margin: 0;
+  font:
+    600 clamp(1.4rem, 2.6vw, 2.1rem)/1.3 "Poppins",
+    sans-serif;
+  color: var(--tg-gold);
+}
+.closing p span {
+  color: var(--cream);
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .closing p span {
+    display: block;
+  }
+}
+.cream {
+  background: #fef9e0;
+  color: #082820;
+}
+.c-eyebrow {
+  font:
+    600 0.9rem "Poppins",
+    sans-serif;
+  text-transform: uppercase;
+  color: #a8862f;
+  margin: 0 0 10px;
+}
+.cream h1 {
+  font:
+    600 clamp(2rem, 4vw, 3rem)/1.15 "Poppins",
+    sans-serif;
+  margin: 0;
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+}
+.c-lead {
+  font:
+    400 1.1rem/1.75 "Poppins",
+    sans-serif;
+  color: #263e33;
+  max-width: 70ch;
+}
+@media (max-width: 900px) {
+  .cream {
+    padding: 60px 0;
+  }
+}
+.cream {
+  padding: 84px 0 80px;
+}
+.c-lead {
+  margin: 16px 0 37px;
+}
+.s-grid {
+  display: grid;
+  grid-template-columns: 48% 48%;
+  column-gap: 4%;
+  align-items: start;
+}
+.s-left h2,
+.s-right h2 {
+  font:
+    600 1.4rem/1.3 "Poppins",
+    sans-serif;
+  margin: 0 0 14px;
+}
+.s-fig {
+  margin: 0;
+  background: #fff;
+  border: 1px solid rgba(6, 42, 39, 0.12);
+  border-top: 3px solid #d2bc76;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 14px 30px -24px rgba(6, 42, 39, 0.45);
+}
+.s-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.s-fig figcaption {
+  margin-top: 10px;
+  font:
+    400 0.88rem/1.5 "Poppins",
+    sans-serif;
+  color: #3d5753;
+}
+.s-fig .credit {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+.s-note-under {
+  margin: 12px 0 0;
+  font:
+    400 0.95rem/1.6 "Poppins",
+    sans-serif;
+  color: #263e33;
+}
+.s-right ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: c;
+  display: grid;
+  gap: 14px;
+}
+.s-mat p,
+.s-right li {
+  font:
+    400 1rem/1.65 "Poppins",
+    sans-serif;
+  color: #263e33;
+}
+.s-right li {
+  counter-increment: c;
+  position: relative;
+  padding-left: 50px;
+}
+.s-right li::before {
+  content: counter(c);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #d2bc76;
+  font:
+    600 0.95rem/34px "Poppins",
+    sans-serif;
+}
+.cream h1,
+.s-right li b {
+  color: #082820;
+}
+.tr-narrow {
+  width: 85%;
+}
+.tr-series span {
+  display: block;
+  font:
+    600 0.8rem "Poppins",
+    sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tr-series .pos {
+  color: #a8862f;
+}
+.tr-series .neg {
+  color: #2f5e57;
+}
+@media (max-width: 860px) {
+  .s-grid {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+  .tr-narrow {
+    width: 100%;
+  }
+  .cream {
+    padding: 60px 0;
+  }
+}
+.s-mat {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(6, 42, 39, 0.15);
+}
+.s-mat p {
+  margin: 0 0 10px;
+}
+.s-mat .tr-series {
+  margin: 0 0 8px;
+}
+.s-left .tr-narrow {
+  width: 86%;
+}
+.c-band {
+  background: #082820 !important;
+  padding: 76px 0 60px !important;
+}
+.c-band .c-eyebrow,
+.c-band h1 {
+  color: #d2bc76 !important;
+}
+.c-band h1 {
+  background: linear-gradient(180deg, #e3d6a4 0, #c4ae66 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.c-band .c-lead {
+  color: #e9e2c8 !important;
+}
+.c-band + section {
+  padding-top: 56px !important;
+}
+@media (max-width: 760px) {
+  .c-band {
+    padding: 56px 0 44px !important;
+  }
+}
+:root {
+  --tg-gold: #d2bc76;
+  --cream: #fef9e0;
+  --dark-green: #082820;
+}
+a,
+body,
+button,
+figcaption,
+li,
+p {
+  font-family: "Poppins", sans-serif !important;
+}
+main h1:not(.big) {
+  font-size: 2.75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+}
+.s-left h2,
+.s-mat h2,
+.s-right h2 {
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  color: #082820 !important;
+}
+.c-eyebrow {
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+}
+.c-lead {
+  font-size: 1.125rem !important;
+  line-height: 1.65 !important;
+}
+.s-left li,
+.s-right li {
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+}
+html {
+  scroll-padding-top: 88px;
+}
+
+.tr-clarify { margin: 10px 0 0; font: italic 400 0.92rem/1.6 "Poppins", sans-serif; color: #263e33; }
+.credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Dec 13l: thin, quiet frames on illustrations; compact closing statement */
+.s-fig { border: 1px solid rgba(179, 154, 82, 0.45) !important; border-top: 1px solid rgba(179, 154, 82, 0.45) !important; box-shadow: none !important; }
+.closing { padding: 38px 0 !important; }
+.s-back { margin: 36px 0 0; font: 500 0.95rem "Poppins", sans-serif; }
+.s-back a { color: #8c6d28; text-decoration: none; border-bottom: 1px solid rgba(140, 109, 40, 0.4); }
+.s-back a:hover, .s-back a:focus-visible { color: #082820; border-bottom-color: #082820; }
+
+.s-back-wrap { padding: 0 0 48px !important; margin-top: -28px; }
+.s-back { margin: 0; }
+
+/* Dec 14: eight menu links fit on one line on smaller laptops */
+@media (min-width: 901px) and (max-width: 1199px) {
+  #menu { gap: 14px !important; }
+  #menu a { font-size: 0.85rem !important; white-space: nowrap; }
+  #menu a.lab { padding-left: 14px !important; padding-right: 14px !important; }
+  header .brand, header .brand * { white-space: nowrap; }
+}
+</style>
+</head>
+<body>
+
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="lockup" href="index.html" aria-label="TerraGuard home">
+      <img class="logo-img" src="images/terraguard-logo.webp" alt="" width="34" height="68">
+      <span class="rule" aria-hidden="true"></span>
+      <span class="word">TERRAGUARD <em>EARTH</em></span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="technology.html" aria-current="page">Technology</a>
+      <a href="impact.html">Impact</a>
+      <a href="media.html">Media</a>
+      <a href="blog.html">Blog</a>
+      <a class="lab" href="contact.html">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="cream c-band" aria-labelledby="trsT">
+    <div class="wrap">
+      <p class="c-eyebrow">Energy Harvesting</p>
+      <h1 id="trsT">What Is Triboelectric Energy Harvesting?</h1>
+      <p class="c-lead">A triboelectric nanogenerator (TENG) converts mechanical energy, such as human motion, vibration or friction, into electricity by combining two effects: contact electrification and electrostatic induction. The TENG was first proposed in 2012 by Professor Zhong Lin Wang&rsquo;s group at the Georgia Institute of Technology.</p>
+    </div>
+  </section>
+  <section class="cream">
+    <div class="wrap">
+      <div class="s-grid">
+        <div class="s-left">
+          <h2>Four Operating Modes of TENGs</h2>
+          <figure class="s-fig tr-narrow"><img src="images/teng-four-modes-diagram.webp" alt="(a) The four TENG operating modes: vertical contact-separation, lateral sliding, single-electrode and freestanding triboelectric-layer; (b) one press-and-release cycle and its alternating current output"><figcaption>(a) The four TENG operating modes. (b) One press-and-release cycle and its alternating current output.<span class="credit">Image credit: MDPI <i>Energies</i> 15(16):5807, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span></figcaption></figure>
+          <p class="s-note-under">Triboelectric nanogenerators operate through four principal modes, depending on how their materials move and interact.</p>
+        </div>
+        <div class="s-right">
+          <h2>How Does It Work?</h2>
+          <ol>
+            <li><b>Contact.</b> When two materials with different triboelectric properties touch, electrons transfer from one surface to the other, leaving them oppositely charged.</li>
+            <li><b>Separation.</b> As the surfaces pull apart, the charges induce a potential difference between the electrodes.</li>
+            <li><b>Current.</b> When connected through an external circuit, changing electrostatic conditions drive current. Repeated contact and separation can produce an alternating electrical output.</li>
+          </ol>
+          <div class="s-mat">
+            <h2>Choosing Materials</h2>
+            <p>The <b>triboelectric series</b> ranks materials by their tendency to lose or gain electrons. Materials farther apart in the triboelectric series generally have the potential for greater charge transfer, although electrical output also depends on material properties, contact area and operating conditions.</p>
+            <p class="tr-series"><span class="pos">Tend to lose electrons (+)</span> human skin, glass, nylon, wool, silk, aluminum, paper</p>
+            <p class="tr-series"><span class="neg">Tend to gain electrons (&minus;)</span> copper, polyester, acrylic, vinyl, PTFE (Teflon), silicone rubber</p>
+            <p class="tr-clarify">A material&rsquo;s tendency to gain or lose electrons depends on the material with which it is paired.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section class="cream s-back-wrap"><div class="wrap"><p class="s-back"><a href="technology.html#d01">&larr; Back to Technology</a></p></div></section>
+  <section class="closing" aria-label="Closing statement">
+    <div class="wrap"><p>Built on Innovation. <span>Driven Forward by Collaboration.</span></p></div>
+  </section>
+</main>
+
+<footer class="tg-foot2">
+  <div class="wrap">
+    <a class="f2-brand" href="index.html"><img src="images/terraguard-logo.webp" alt="" width="24" height="48"><span>TERRAGUARD <em>EARTH</em></span></a>
+    <p class="f2-tag">Sensing the Earth. Engineering Tomorrow.</p>
+    <nav class="f2-bar" aria-label="Footer">
+      <a href="mailto:chancellorant@gmail.com" aria-label="Email Anant"><i><svg viewBox="0 0 24 24" fill="none" stroke="#D2BC76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i>Email</a>
+      <a href="https://www.linkedin.com/in/anant-arora-0aaa39383/" target="_blank" rel="noopener" aria-label="Anant on LinkedIn"><i><svg viewBox="0 0 24 24" fill="none" stroke="#D2BC76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></i>LinkedIn</a>
+      <a href="https://github.com/chancellorant" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="#D2BC76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></i>GitHub</a>
+      <a href="contact.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="#D2BC76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i>Contact</a>
+    </nav>
+    <p class="f2-copy">&copy; 2026 TerraGuard Earth. All rights reserved. <span>&middot;</span> <a href="#top">Back to Top &uarr;</a></p>
+  </div>
+</footer>
+
+<script>
+  const b = document.querySelector('.burger'), m = document.getElementById('menu');
+  b.addEventListener('click', () => { const o = m.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  m.addEventListener('click', e => { if (e.target.closest('a')) { m.classList.remove('open'); b.setAttribute('aria-expanded', false); } });</script>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')], dots=[...document.querySelectorAll('.slide-dots button')]; if(!slides.length) return;
+  let i=0, t;
+  function show(n){ slides[i].classList.remove('on'); dots[i].removeAttribute('aria-current'); i=(n+slides.length)%slides.length;
+    slides[i].classList.add('on'); dots[i].setAttribute('aria-current','true'); }
+  function run(){ clearInterval(t); if(!matchMedia('(prefers-reduced-motion: reduce)').matches) t=setInterval(()=>show(i+1),6000); }
+  dots.forEach((d,n)=>d.addEventListener('click',()=>{show(n);run();}));
+  run();
+})();
+</script>
+<script>
+(function(){ const e=document.querySelector('.eco'); if(!e) return;
+  if(!('IntersectionObserver' in window)){ e.classList.add('on'); return; }
+  new IntersectionObserver((en,o)=>{ en.forEach(x=>{ if(x.isIntersecting){ e.classList.add('on'); o.disconnect(); } }); },{threshold:.25}).observe(e);
+})();
+</script>
+</body>
+</html>
