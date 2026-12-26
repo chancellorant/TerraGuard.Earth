@@ -614,6 +614,7 @@ footer.tg-foot2 {
   gap: 48px;
   align-items: start;
 }
+.ct-status{margin:14px 0 0;padding:12px 14px;border-radius:8px;font-size:.95rem;text-align:center}.ct-status.ok{background:#E6F0E2;color:#0E3B2E}.ct-status.bad{background:#FBE9E2;color:#8A3B1E}.ct-status a{color:inherit;text-decoration:underline}.ck-btn:disabled{opacity:.7;cursor:wait}
 .ct-form {
   background: #0d3a2c;
   border: 1px solid rgba(212, 177, 90, 0.3);
@@ -1022,7 +1023,7 @@ html {
     <div class="wrap ct-grid">
       <form class="ct-form" id="ctForm" novalidate>
         <h2>Send a Message</h2>
-        <p class="ct-hint">Pressing <b>Send Message</b> opens your email app with your message ready to go.</p>
+        <p class="ct-hint">Your message is sent directly from this page.</p>
         <div class="row2">
           <label>Name<span aria-hidden="true">*</span><input name="name" type="text" autocomplete="name" required></label>
           <label>Email<span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" required></label>
@@ -1031,7 +1032,9 @@ html {
         <select name="topic" id="topic" hidden aria-hidden="true" tabindex="-1"><option value="general">General message</option><option value="paper">Request the technical paper</option></select>
         <label>Message<span aria-hidden="true">*</span><textarea name="message" rows="6" required></textarea></label>
         <p class="ct-error" id="ctErr" role="alert" hidden>Please fill in your name, a valid email and a message.</p>
-        <button class="ck-btn" type="submit">Send Message</button>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button class="ck-btn" type="submit" id="ctSend">Send Message</button>
+        <p class="ct-status" id="ctStatus" role="status" aria-live="polite" hidden></p>
       </form>
       <aside class="ct-side" aria-label="Other ways to connect">
         <h2>Other Ways to Connect</h2>
@@ -1096,10 +1099,16 @@ html {
     const d=new FormData(f), name=(d.get('name')||'').trim(), email=(d.get('email')||'').trim(), msg=(d.get('message')||'').trim();
     if(!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !msg){ err.hidden=false; return; }
     err.hidden=true;
+    if((d.get('_honey')||'').trim()) return;
     const topic=t.options[t.selectedIndex].text, org=(d.get('org')||'').trim();
-    const subject='TerraGuard Earth: '+topic+' from '+name;
-    const body='Name: '+name+'\nEmail: '+email+(org?'\nOrganization: '+org:'')+'\nTopic: '+topic+'\n\n'+msg;
-    location.href='mailto:chancellorant@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    const btn=document.getElementById('ctSend'), st=document.getElementById('ctStatus');
+    btn.disabled=true; btn.textContent='Sending\u2026'; st.hidden=true; st.className='ct-status';
+    fetch('https://formsubmit.co/ajax/chancellorant@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:name,email:email,organization:org||'-',topic:topic,message:msg,_subject:'TerraGuard Earth: '+topic+' from '+name,_template:'table',_captcha:'false'})})
+    .then(function(r){return r.json().then(function(j){ if(!r.ok || String(j.success)!=='true') throw 0; });})
+    .then(function(){ f.reset(); st.textContent='Thank you! Your message has been sent. We will get back to you soon.'; st.classList.add('ok'); st.hidden=false; })
+    .catch(function(){ st.innerHTML='Sorry, your message could not be sent right now. Please email <a href="mailto:chancellorant@gmail.com">chancellorant@gmail.com</a>.'; st.classList.add('bad'); st.hidden=false; })
+    .finally(function(){ btn.disabled=false; btn.textContent='Send Message'; });
   });
 })();
 </script>
