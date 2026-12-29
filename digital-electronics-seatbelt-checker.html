@@ -857,7 +857,8 @@ html {
 .cx-p{stroke:#F3D98B;stroke-width:3.5}.cx-p path{stroke-dasharray:9 101;stroke-dashoffset:9;animation:cx-run 7s linear infinite}
 .cx-led{fill:#5FD08A;stroke:none;animation:cx-led 3s ease-in-out infinite}
 @keyframes cx-run{to{stroke-dashoffset:-101}}@keyframes cx-led{50%{opacity:.25}}
-@media(max-width:860px){.cx{opacity:.24;-webkit-mask-image:none;mask-image:none}}
+@media(min-width:1441px){.cx{inset:auto;left:50%;top:50%;width:1440px;height:360px;transform:translate(-50%,-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.4) 20%,#000 66%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.4) 20%,#000 66%,#000 92%,transparent)}}
+@media(max-width:1180px){.cx{opacity:.24;-webkit-mask-image:none;mask-image:none}}
 @media(prefers-reduced-motion:reduce){.cx-p{display:none}.cx-led{animation:none}}</style></head>
 <body>
 
@@ -875,6 +876,7 @@ html {
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="technology.html">Technology</a>
+      <a href="digital-electronics.html" aria-current="page">Digital Portfolio</a>
       <a href="impact.html">Impact</a>
       <a href="media.html">Media</a>
       <!-- <a href="blog.html">Blog</a> (hidden until blog is ready) -->
