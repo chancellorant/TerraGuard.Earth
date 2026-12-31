@@ -1461,6 +1461,8 @@ html {
 
 /* Let the gold gradient reach the bottoms of g and y; layout does not move */
 #gTitle, #g01, #g03 { padding-bottom: 0.2em !important; margin-bottom: -0.2em !important; }
+.g-path { margin: 14px 0 8px; font-size: 15px; font-weight: 600; color: #082820; }
+.g-lbl + .g-path { margin-top: 0; }
 /* Dec 13k: Technology page refinements */
 .g-nav a { border-color: rgba(210, 188, 118, 0.45) !important; transition: border-color 0.2s, background-color 0.2s, transform 0.2s; }
 .g-nav a:hover, .g-nav a:focus-visible { border-color: #d2bc76 !important; background-color: rgba(210, 188, 118, 0.08); transform: translateY(-2px); outline: none; }
@@ -1578,7 +1580,7 @@ html {
       <p class="g-sub">Converting human motion and ambient mechanical energy into electrical energy.</p>
 
       <div class="g-part eh">
-        <div class="g-head"><div><h3>Piezoelectric Harvesting</h3><p>Generating electrical energy from mechanical stress through the piezoelectric effect.</p></div><a class="g-sci" href="piezo-effect.html">Explore the Science &rarr;</a></div>
+        <div class="g-head"><div><h3>Piezoelectric Energy Harvesters</h3><p>Generating electrical energy from mechanical stress through the piezoelectric effect.</p></div><a class="g-sci" href="piezo-effect.html">Explore the Science &rarr;</a></div>
         <p class="g-lbl">Engineering Applications</p>
         <div class="h-row h-row-lg"><figure class="h-card"><img src="images/tech-smart-shoe-insoles.webp?v=1219" alt="Smart Shoe Insoles" loading="lazy"><figcaption><b>Smart Shoe Insoles</b></figcaption></figure><figure class="h-card"><img src="images/tech-energy-harvesting-floor-tile.webp?v=1219" alt="Energy-Harvesting Floor Tile" loading="lazy"><figcaption><b>Energy&#8209;Harvesting Floor Tile</b></figcaption></figure><figure class="h-card"><img src="images/tech-energy-harvesting-chair.webp?v=1219" alt="Energy-Harvesting Chair" loading="lazy"><figcaption><b>Energy&#8209;Harvesting Chair</b></figcaption></figure></div>
         <p class="g-lbl">Energy Harvesting Mechanism</p>
@@ -1586,7 +1588,7 @@ html {
       </div>
 
       <div class="g-part eh">
-        <div class="g-head"><div><h3>Triboelectric Harvesting</h3><p>Generating electricity through contact electrification and electrostatic induction.</p></div><a class="g-sci" href="triboelectric.html">Explore the Science &rarr;</a></div>
+        <div class="g-head"><div><h3>Triboelectric Energy Harvesters</h3><p>Generating electricity through contact electrification and electrostatic induction.</p></div><a class="g-sci" href="triboelectric.html">Explore the Science &rarr;</a></div>
         <p class="g-lbl">Engineering Applications</p>
         <div class="h-row h-row-lg"><figure class="h-card"><img src="images/tech-wm-teng.webp?v=1219" alt="WM-TENG" loading="lazy"><figcaption><b>WM-TENG</b><small>Wearable Microgrid Shirt</small></figcaption></figure><figure class="h-card"><img src="images/tech-f-teng.webp?v=1219" alt="F-TENG" loading="lazy"><figcaption><b>F-TENG</b><small>Fabric Generator</small></figcaption></figure><figure class="h-card"><img src="images/tech-a-teng.webp?v=1219" alt="A-TENG" loading="lazy"><figcaption><b>A-TENG</b><small>Automated Triboelectric Generator</small></figcaption></figure></div>
         <p class="g-lbl">Energy Harvesting Mechanism</p>
@@ -1601,12 +1603,15 @@ html {
       <p class="g-sub">Transforming environmental motion into electrical energy for autonomous sensing.</p>
 
       <div class="g-part eh">
-        <div class="g-head"><div><h3>Automated Triboelectric Harvesting</h3><p>Automated triboelectric generators harvest ambient energy from the swaying branches of trees, converting it into electricity for low-power environmental sensors.</p></div><a class="g-sci" href="tg-teng.html">Explore the Science &rarr;</a></div>
+        <div class="g-head"><div><h3>Ambient Energy Harvesters</h3><p>Triboelectric nanogenerators (TENGs) harvest ambient energy from the swaying branches of trees, converting it into electricity for low-power environmental sensors.</p></div><a class="g-sci" href="tg-teng.html">Explore the Science &rarr;</a></div>
         <p class="g-lbl">Engineering Applications</p>
         <div class="h-row h-row-lg"><figure class="h-card"><img src="images/tech-a3d-teng.webp?v=1219" alt="A3D-TENG connected to the EWDS sensing box with a power bank and a plant simulating swaying branches" loading="lazy"><figcaption><b>A3D-TENG</b><small>Energy harvesting from simulated swaying branches for EWDS</small></figcaption></figure><figure class="h-card"><img src="images/tech-tg-teng-tree.webp?v=1219" alt="TG-TENG copper cylinder harvester hanging in a tree canopy" loading="lazy"><figcaption><b>TG-TENG</b><small>Tree-mounted energy harvester</small></figcaption></figure><figure class="h-card"><img src="images/tech-tg-teng.webp?v=1219" alt="TG-TENG beside the TerraGuard unit with camera and solar panel" loading="lazy"><figcaption><b>TG-TENG + TerraGuard</b><small>Ambient energy harvesting complementing solar power</small></figcaption></figure><figure class="h-card"><img src="images/tech-tg-teng-outdoor.webp?v=1219" alt="TG-TENG mounted on a tree with a solar panel, sensor enclosure and wind sensors" loading="lazy"><figcaption><b>Tree-Mounted Sensing Station</b><small>Integrated energy harvesting and environmental sensing</small></figcaption></figure></div>
         <p class="g-lbl">Hybrid Energy System Mechanism</p>
-        <ol class="g-blk"><li>Wind-driven motion</li><li>TG-TENG</li><li>Rectifier</li><li>Supercapacitor + boost converter</li><li>TerraGuard</li></ol>
-        <p class="g-note2">TG-TENG complements solar energy, helping sustain wildfire detection and environmental monitoring during prolonged low-light conditions.</p>
+        <p class="g-path">Ambient Energy</p>
+        <ol class="g-blk"><li>Wind-driven motion</li><li>TG-TENG</li><li>Rectifier</li><li>Supercapacitor + boost converter</li><li>Low-power sensors</li></ol>
+        <p class="g-path">Solar Energy</p>
+        <ol class="g-blk"><li>Sunlight</li><li>Solar panel</li><li>Charge controller</li><li>Battery</li><li>TerraGuard main system</li></ol>
+        <p class="g-note2">In the first TerraGuard prototype, TG-TENG harvested energy from swaying branches to supplement solar power for low-power environmental sensors.</p>
       </div>
     </div>
   </section>
