@@ -859,7 +859,15 @@ html {
 @keyframes cx-run{to{stroke-dashoffset:-101}}@keyframes cx-led{50%{opacity:.25}}
 @media(min-width:1441px){.cx{inset:auto;left:50%;top:50%;width:1440px;height:360px;transform:translate(-50%,-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.4) 20%,#000 66%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.4) 20%,#000 66%,#000 92%,transparent)}}
 @media(max-width:1180px){.cx{opacity:.24;-webkit-mask-image:none;mask-image:none}}
-@media(prefers-reduced-motion:reduce){.cx-p{display:none}.cx-led{animation:none}}</style></head>
+@media(prefers-reduced-motion:reduce){.cx-p{display:none}.cx-led{animation:none}}/* Room for seven menu items */
+#menu a, .lockup .word { white-space: nowrap; }
+@media (min-width: 1021px) {
+  #menu { gap: 15px !important; }
+  #menu a { font-size: 0.84rem !important; }
+  .top .lockup .word { font-size: 1.45rem; }
+}
+@media (min-width: 1021px) and (max-width: 1080px) { #menu { gap: 11px !important; } }
+</style></head>
 <body>
 
 
@@ -879,6 +887,7 @@ html {
       <a href="digital-electronics.html">Digital Portfolio</a>
       <a href="impact.html">Impact</a>
       <a href="media.html">Media</a>
+      <a href="sustainable-futures.html">Sustainable Futures</a>
       <!-- <a href="blog.html">Blog</a> (hidden until blog is ready) -->
       <a class="lab" href="contact.html">Contact Us</a>
     </nav>

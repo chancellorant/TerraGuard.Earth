@@ -1403,6 +1403,14 @@ a.card:hover em{text-decoration:underline}
 .mx-close p{max-width:720px;margin:0 auto;color:#D4E0D8;font-size:18px;line-height:1.7}
 #mdBox{position:fixed;inset:0;background:rgba(4,20,16,.92);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out;padding:24px}
 #mdBox.on{display:flex}#mdBox img{max-width:96vw;max-height:92vh;border-radius:10px}
+/* Room for seven menu items */
+#menu a, .lockup .word { white-space: nowrap; }
+@media (min-width: 1021px) {
+  #menu { gap: 15px !important; }
+  #menu a { font-size: 0.84rem !important; }
+  .top .lockup .word { font-size: 1.45rem; }
+}
+@media (min-width: 1021px) and (max-width: 1080px) { #menu { gap: 11px !important; } }
 </style></head>
 <body>
 
@@ -1421,6 +1429,7 @@ a.card:hover em{text-decoration:underline}
       <a href="digital-electronics.html">Digital Portfolio</a>
       <a href="impact.html" >Impact</a>
       <a href="media.html" aria-current="page">Media</a>
+      <a href="sustainable-futures.html">Sustainable Futures</a>
       <!-- <a href="blog.html">Blog</a> (hidden until blog is ready) -->
       <a class="lab" href="contact.html">Contact Us</a>
     </nav>

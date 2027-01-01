@@ -1295,6 +1295,14 @@ html {
 .cx-grid2 .ix-card-body{font-size:15px;line-height:1.6}
 @media (max-width:860px){.cx-grid2{grid-template-columns:1fr}}
 @media (max-width:640px){.cx-feature{flex-direction:column;padding:20px}.cx-body{padding-left:16px}}
+/* Room for seven menu items */
+#menu a, .lockup .word { white-space: nowrap; }
+@media (min-width: 1021px) {
+  #menu { gap: 15px !important; }
+  #menu a { font-size: 0.84rem !important; }
+  .top .lockup .word { font-size: 1.45rem; }
+}
+@media (min-width: 1021px) and (max-width: 1080px) { #menu { gap: 11px !important; } }
 </style>
 </head>
 <body>
@@ -1314,6 +1322,7 @@ html {
       <a href="digital-electronics.html">Digital Portfolio</a>
       <a href="impact.html" aria-current="page">Impact</a>
       <a href="media.html">Media</a>
+      <a href="sustainable-futures.html">Sustainable Futures</a>
       <!-- <a href="blog.html">Blog</a> (hidden until blog is ready) -->
       <a class="lab" href="contact.html">Contact Us</a>
     </nav>

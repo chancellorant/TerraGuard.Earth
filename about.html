@@ -1058,6 +1058,14 @@ html {
 </style>
 <style>#founder .fe-wrap{aspect-ratio:auto;display:flex;justify-content:center;align-items:center;position:static}#founder .fe-emblem{width:100%;max-width:420px;height:auto;display:block;filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}@media (max-width:960px){#founder .fe-emblem{max-width:300px}}/* Let the gold gradient reach the bottoms of g and p */
 #abTitle { padding-bottom: 0.2em !important; margin-bottom: calc(14px - 0.2em) !important; }
+/* Room for seven menu items */
+#menu a, .lockup .word { white-space: nowrap; }
+@media (min-width: 1021px) {
+  #menu { gap: 15px !important; }
+  #menu a { font-size: 0.84rem !important; }
+  .top .lockup .word { font-size: 1.45rem; }
+}
+@media (min-width: 1021px) and (max-width: 1080px) { #menu { gap: 11px !important; } }
 </style>
 </head>
 <body>
@@ -1077,6 +1085,7 @@ html {
       <a href="digital-electronics.html">Digital Portfolio</a>
       <a href="impact.html">Impact</a>
       <a href="media.html">Media</a>
+      <a href="sustainable-futures.html">Sustainable Futures</a>
       <!-- <a href="blog.html">Blog</a> (hidden until blog is ready) -->
       <a class="lab" href="contact.html">Contact Us</a>
     </nav>

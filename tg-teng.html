@@ -827,6 +827,14 @@ html {
 }
 /* Let the gold gradient reach the bottoms of g, y and p */
 #tgsT { padding-bottom: 0.2em !important; margin-bottom: -0.2em !important; }
+/* Room for seven menu items */
+#menu a, .lockup .word { white-space: nowrap; }
+@media (min-width: 1021px) {
+  #menu { gap: 15px !important; }
+  #menu a { font-size: 0.84rem !important; }
+  .top .lockup .word { font-size: 1.45rem; }
+}
+@media (min-width: 1021px) and (max-width: 1080px) { #menu { gap: 11px !important; } }
 </style>
 </head>
 <body>
@@ -848,6 +856,7 @@ html {
       <a href="digital-electronics.html">Digital Portfolio</a>
       <a href="impact.html">Impact</a>
       <a href="media.html">Media</a>
+      <a href="sustainable-futures.html">Sustainable Futures</a>
       <!-- <a href="blog.html">Blog</a> (hidden until blog is ready) -->
       <a class="lab" href="contact.html">Contact Us</a>
     </nav>
