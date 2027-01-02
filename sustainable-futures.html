@@ -883,6 +883,11 @@ html {
 .sf-txt span{line-height:1.6}
 .sf-txt em{font-style:normal;font-weight:500;color:#0e6b4a;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.sf-art{grid-template-columns:1fr}.sf-art img{height:auto;min-height:0;aspect-ratio:1200/508}.sf-txt{padding:22px 20px 24px}}
+.sf-areas{padding-top:44px!important}
+.sf-three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sf-still:hover{background:#123d30;border-color:rgba(210,188,118,.45)}
+.sf-sub{font-size:1.125rem!important;color:#3d5753;margin:-10px 0 26px!important}
+@media(max-width:800px){.sf-three{grid-template-columns:1fr;gap:16px}}
 </style>
 </head>
 <body>
@@ -919,12 +924,14 @@ html {
     <p class="sf-tag">Exploring Ideas. Engineering Change.</p>
     <p class="c-lead">Exploring the science, engineering, and emerging technologies shaping a more sustainable future, from promising discoveries to the real-world challenges that remain unresolved.</p>
   </div></section>
-  <section class="cream sf-areas" aria-labelledby="areas"><div class="wrap">
-    <h2 id="areas">Areas of Exploration</h2>
-    <a class="sf-card" href="#energy-harvesting"><b>Energy Harvesting</b><span>Human motion, ambient energy, and the engineering challenges of converting everyday energy into usable electricity.</span></a>
+  <section class="cream sf-areas" aria-label="Sections"><div class="wrap sf-three">
+    <a class="sf-card" href="#what-if"><b>What If?</b><span>Big questions. Honest answers. Ideas still waiting for someone to solve.</span></a>
+    <div class="sf-card sf-still"><b>BuildLab</b><span>Small projects to build, test, and learn from.</span></div>
+    <div class="sf-card sf-still"><b>Get Involved</b><span>Science, design, policy, and action. There&rsquo;s a place for you.</span></div>
   </div></section>
-  <section class="art sf-list" id="energy-harvesting" aria-labelledby="ehT"><div class="wrap">
-    <h2 id="ehT">Energy Harvesting</h2>
+  <section class="art sf-list" id="what-if" aria-labelledby="wiT"><div class="wrap">
+    <h2 id="wiT">What If?</h2>
+    <p class="sf-sub">Every invention begins with a question.</p>
     <a class="sf-art" id="footsteps" href="can-footsteps-generate-electricity.html">
       <img src="images/footsteps-santa-monica.jpg" alt="" width="1200" height="508">
       <span class="sf-txt"><b>Can Every Footstep Become a Source of Electricity?</b>
